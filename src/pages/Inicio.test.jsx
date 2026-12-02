@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import { Inicio } from './Inicio'
 
-vi.mock('../components/Inicio/Bienvenida', () => ({
+vi.mock('../components/inicio/Bienvenida', () => ({
   BienvenidaSection: () => <section data-testid="seccion-bienvenida" />,
 }))
 
