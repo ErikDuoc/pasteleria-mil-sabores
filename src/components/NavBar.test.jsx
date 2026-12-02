@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { MemoryRouter } from 'react-router-dom'
 import { NavBar } from './NavBar'
+import { AuthProvider } from '../context/AuthContext'
 
 describe('NavBar', () => {
   it('muestra el botón de menú y abre/cierra el nav en móvil', async () => {
@@ -10,7 +11,9 @@ describe('NavBar', () => {
 
     render(
       <MemoryRouter>
-        <NavBar />
+        <AuthProvider>
+          <NavBar />
+        </AuthProvider>
       </MemoryRouter>,
     )
 

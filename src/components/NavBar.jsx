@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import siteLogo from '../assets/images/logo.png'
+import { useAuth } from '../context/AuthContext'
 
 export function NavBar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const { usuario, logout } = useAuth()
 
   const closeMenu = () => setIsMenuOpen(false)
 
@@ -46,6 +48,13 @@ export function NavBar() {
               </svg>
             </a>
           </li>
+           {usuario && (
+            <li>
+              <button type="button" className="nav-salir" onClick={() => { logout(); closeMenu() }}>
+                Salir
+              </button>
+            </li>
+          )}
         </ul>
       </nav>
     </>
