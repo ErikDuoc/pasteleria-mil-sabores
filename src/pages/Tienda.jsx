@@ -1,18 +1,43 @@
+import { useEffect, useState } from "react";
 import { ProductCard } from "../components/ProductCard"
 import { ReviewCard } from "../components/ReviewCard";
-import { PRODUCTOS_MOCK } from "../data/productos"
 import { TESTIMONIOS_MOCK } from "../data/testimonios";
+import { obtenerProductos } from "../services/api";
 
 export function Tienda() {
+  const [productos, setProductos] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState(null);
+
+  // useEffect para obtener los productos al montar el componente
+  useEffect(() => {
+    const controller = new AbortController();
+
+    obtenerProductos({ signal: controller.signal })
+      .then(setProductos)
+      .catch((err) => {
+        if (err.name !== "AbortError") {
+          console.error(err);
+          setError("No pudimos cargar los productos. Intenta nuevamente más tarde.");
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setCargando(false);
+      });
+
+    return () => controller.abort();
+  }, []);
+
   const handleAddToCart = (product) => {
-    // Aquí conectarás tu estado global o context del carrito
     console.log('Añadido al carrito:', product.nombre);
   };
 
   return (
     <main>
       <section className="contenedor-productos">
-        {PRODUCTOS_MOCK.map((product) => (
+        {cargando && <p>Cargando productos...</p>}
+        {error && <p role="alert">{error}</p>}
+        {!cargando && !error && productos.map((product) => (
           <ProductCard
             key={product.id}
             product={product}
