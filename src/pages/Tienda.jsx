@@ -42,7 +42,7 @@ export function Tienda() {
             {Array.from({ length: 6 }, (_, i) => <ProductCardSkeleton key={i} />)}
           </>
         )}
-        {error && <p role="alert">{error}</p>}
+        {error && <p role="alert" className='error'>{error}</p>}
         {!cargando && !error && productos.map((product) => (
           <ProductCard
             key={product.id}

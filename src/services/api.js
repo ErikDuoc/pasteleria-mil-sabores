@@ -10,7 +10,7 @@ const resolverImagen = (imagen) => {
 export async function obtenerProductos({ signal } = {}) {
   const respuesta = await fetch(`${API_URL}/productos`, { signal });
   if (!respuesta.ok) {
-    throw new Error(`Error ${respuesta.status} al obtener productos`);
+    throw new Error(`Error ${respuesta.status}. Lo sentimos, tuvimos problemas al obtener los productos.`);
   }
   const productos = await respuesta.json();
   return productos.map((p) => ({ ...p, imagen: resolverImagen(p.imagen) }));
