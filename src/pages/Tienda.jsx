@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ProductCard } from "../components/ProductCard"
+import { ProductCardSkeleton } from "../components/ProductCardSkeleton";
 import { ReviewCard } from "../components/ReviewCard";
 import { TESTIMONIOS_MOCK } from "../data/testimonios";
 import { obtenerProductos } from "../services/api";
@@ -35,7 +36,12 @@ export function Tienda() {
   return (
     <main>
       <section className="contenedor-productos">
-        {cargando && <p>Cargando productos...</p>}
+        {cargando && (
+          <>
+            <span className="sr-only" role="status">Cargando productos...</span>
+            {Array.from({ length: 6 }, (_, i) => <ProductCardSkeleton key={i} />)}
+          </>
+        )}
         {error && <p role="alert">{error}</p>}
         {!cargando && !error && productos.map((product) => (
           <ProductCard
